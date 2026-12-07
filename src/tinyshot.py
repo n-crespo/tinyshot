@@ -35,6 +35,8 @@ class SnippingTool(QWidget):
         self.setCursor(Qt.CursorShape.CrossCursor)
         self.setGeometry(screen.geometry())
         self.show()
+        # Take keyboard focus right away so Esc works before any click.
+        self.activateWindow()
 
     def mousePressEvent(self, event):
         if event.button() in (Qt.MouseButton.LeftButton, Qt.MouseButton.RightButton):
