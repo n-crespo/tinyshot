@@ -12,7 +12,8 @@ class SnippingTool(QWidget):
         super().__init__()
         # Freeze the screen: capture it once before the overlay appears, then
         # draw that image as the overlay's background and crop from it.
-        self.frozen = QGuiApplication.primaryScreen().grabWindow(0)
+        screen = QGuiApplication.primaryScreen()
+        self.frozen = screen.grabWindow(0)
         self.dpr = self.frozen.devicePixelRatio()
 
         self.setWindowFlags(
@@ -29,8 +30,11 @@ class SnippingTool(QWidget):
 
         # Show last: the first paint can happen synchronously and needs the
         # state above.
+        # Cover the screen manually rather than via showFullScreen(), which
+        # costs several hundred ms on Windows for the fullscreen transition.
         self.setCursor(Qt.CursorShape.CrossCursor)
-        self.showFullScreen()
+        self.setGeometry(screen.geometry())
+        self.show()
 
     def mousePressEvent(self, event):
         if event.button() in (Qt.MouseButton.LeftButton, Qt.MouseButton.RightButton):
@@ -101,5 +105,4 @@ class SnippingTool(QWidget):
 if __name__ == "__main__":
     app = QApplication(sys.argv)
     snipper = SnippingTool()
-    snipper.show()
     sys.exit(app.exec())
