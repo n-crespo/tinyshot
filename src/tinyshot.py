@@ -59,7 +59,12 @@ class SnippingTool(QWidget):
                 pixmap = self.grab_selection()
                 QGuiApplication.clipboard().setPixmap(pixmap)
 
-                if self.trigger_button == Qt.MouseButton.RightButton:
+                # Right-drag, or Shift held on release (for trackpads), also
+                # saves to Downloads.
+                if (
+                    self.trigger_button == Qt.MouseButton.RightButton
+                    or event.modifiers() & Qt.KeyboardModifier.ShiftModifier
+                ):
                     downloads_dir = Path.home() / "Downloads"
                     date_str = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
                     pixmap.save(

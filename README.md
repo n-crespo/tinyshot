@@ -6,7 +6,7 @@ A lightweight Windows region-snipping utility built with Python and PyQt6. Desig
 
 - **Minimalist Workflow**:
   - **Left-Click + Drag**: Capture region $\rightarrow$ Copy image to clipboard.
-  - **Right-Click + Drag**: Capture region $\rightarrow$ Copy image to clipboard and save to `~/Downloads` as `Screenshot-YYYY-MM-DD_HH-MM-SS.png`.
+  - **Right-Click + Drag** (or **Shift + Drag**): Capture region $\rightarrow$ Copy image to clipboard and save to `~/Downloads` as `Screenshot-YYYY-MM-DD_HH-MM-SS.png`.
   - **Escape Key**: Dismiss overlay.
 - **Zero Config**: No setup required. PRs for customisability are welcome.
 
